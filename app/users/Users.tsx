@@ -1,19 +1,16 @@
-import Link from 'next/link'
-import React from 'react'
+import React from 'react';
+import Link from 'next/link';
 
-function Users({users}:any) {
-
+export default function Users({ users }: any) {
   return (
-    <div>
-        <ul>
-            {
-                users.map((user:any)=>{
-                    return <li key={user.id}><Link href={`/users/${user.id}`}>{user.username}</Link></li>
-                })
-            }
-        </ul>
-    </div>
-  )
+    <ul>
+      {users.map((user: any) => (
+        <li key={user.id} className="mb-2">
+          <Link href={`/users/${user.id}`} className="text-blue-600 hover:underline">
+            {user.username}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
 }
-
-export default Users

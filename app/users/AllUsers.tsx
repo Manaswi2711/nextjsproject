@@ -1,21 +1,20 @@
-import React from 'react'
+import React from 'react';
 import Users from './Users';
-async function getUsers(){
-    const res = await fetch("https://dummyjson.com/users")
-    const data = await res.json()
-    return data
+
+
+async function getUsers() {
+  const response = await fetch("https://dummyjson.com/users", { cache: "no-store" });
+  const data = await response.json();
+  return data.users; 
 }
 
-async function AllUsers() {
-    const data = await getUsers()
+export default async function AllUsers() {
+  const users = await getUsers();
+
   return (
-    <div>
-        <h1 className="text-5xl">
-            AllUsers
-        </h1>
-        <Users users={data.users}></Users>
-    </div>
-  )
+    <aside className="w-1/4 border-r p-4 bg-gray-50">
+      <h1 className="text-2xl font-semibold mb-4">All Users</h1>
+      <Users users={users} />
+    </aside>
+  );
 }
-
-export default AllUsers
