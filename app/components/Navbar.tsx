@@ -3,12 +3,15 @@ import React from 'react'
 
 function Navbar() {
   return (
-    <div className='flex gap-5 border border-2 border-dark  p-2  bg-black text-white'>
-        <Link href="/">Home</Link>
-       <Link href="/aboutus">AboutUs</Link>
-        <Link href="/contactus">ContactUs</Link>
-        <Link href="/products">Products</Link>
-    </div>
+
+         <div className="flex gap-5 bg-gray-300 p-5">
+            <Link href="/">Home</Link>
+            <Link href="/aboutus">Aboutus</Link>
+            <Link href="/contactus">Contactus</Link>
+            <Link href="/products">Products</Link>
+            <Link href="/posts">Posts</Link>
+            <Link href="/users">Users</Link>    
+          </div>
   )
 }
 
